@@ -6,8 +6,8 @@ export const BROCHURE_FILENAME = 'HVP-Ventures-Agar-Agar-E-Brochure-2026.pdf'
 export const CONTACT = {
   whatsapp: '+91 9899665331',
   whatsappUrl: 'https://wa.me/919899665331',
-  email: 'red.venutres26@gmail.com',
-  address: '22 Kailash Kunj Apartment, Gk-1, New Delhi - 110045',
+  email: 'red.ventures26@gmail.com',
+  address: 'Greater Kailash, New Delhi 110048',
 }
 
 export const pageNames = {
@@ -66,7 +66,7 @@ const blend = (name, subtitle, application, copy, advantages, specText, characte
   spec: [...spec(specText), ['Recommended dosage', dosage]],
   characteristic,
 })
-const HOT = 'A natural hydrocolloid, dissolves in water >60°C and thickens as it cools'
+const CHARACTERISTIC = 'A natural hydrocolloid, thickens in cold & hot water or milk with stirring'
 const MICRO = 'Total Plate Count: Max 5000 cfu/g · Yeast & Mold: Max 300 cfu/g · Salmonella: Negative in 25 g · E. coli: Negative in 5 g'
 
 export const categories = {
@@ -100,6 +100,7 @@ export const categories = {
       ],
     },
     highlight: {
+      tag: 'GS1000',
       title: 'Strong, Stable Agar-Agar Gels.',
       copy: 'Agar Powder is delivered for applications that require very firm, self-supporting gels and clean slicing. It supports premium desserts, confectionery, and technical gels where structure and clarity are important.',
       advantages: ['Higher strength, firm gels', 'Creates solid, stable structure'],
@@ -110,6 +111,7 @@ export const categories = {
 
   carrageenan: {
     name: 'Refined and semi-refined carrageenan',
+    crumb: 'Carrageenan',
     title: 'Refined and Semi-Refined Carrageenan',
     lead: 'Refined kappa carrageenan for strong, stable gel systems, and semi-refined kappa and iota carrageenan for brewery and pet food applications.',
     tableTitle: 'Carrageenan specification',
@@ -165,6 +167,7 @@ export const categories = {
 
   'carrageenan-blends': {
     name: 'Custom blended carrageenan systems',
+    crumb: 'Carrageenan blends',
     title: 'Custom Blended Carrageenan Systems',
     lead: 'Food-grade blends under HS code 1302.39.',
     body: [
@@ -175,57 +178,57 @@ export const categories = {
         'BA 24 builds creamy, stable textures in cold desserts and aerated dairy systems like whipping cream. It helps control syneresis and maintain smooth structure during storage and serving.',
         ['Creamy texture', 'Stabilizes fat and water'],
         'Color: Cream to tan, free-flowing powder · Moisture: Max 12% · Viscosity: Min 100 cP · pH: 8.0 – 11.0 · Ash Content: 15 – 40% · Acid Insoluble Ash: Max 1% · Acid Insoluble Matter: Max 15% · Particle Size: Min 85%, through #100 · Total Plate Count: Max 5000 cfu/g · Yeast & Mold: Max 100 cfu/g · Salmonella: Negative in 25 g · E. coli: Negative in 5 g',
-        'A natural hydrocolloid, thickens in cold & hot water or milk with stirring', '0.5 – 2.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 2.5% of the final product'),
       blend('Cocoa Beverage Blend', 'Beverages and desserts', 'General food use, suitable for cocoa drinks, and more',
         'BA 29 helps keep cocoa particles suspended while adding smooth body to chocolate and flavored drinks. It reduces sedimentation and supports a rich, uniform drinking experience.',
         ['Suspends cocoa particulates', 'Adds body and mouthfeel'],
         `Color: Cream to tan, free-flowing powder · Moisture: Max 12% · Viscosity: 1000 – 1300 cP · Salt Gel Strength: 450 – 600 g/cm² · pH: 8.0 – 11.0 · Particle Size: Min 90%, through #120 · ${MICRO}`,
-        HOT, '0.1 – 0.5% of the final product'),
+        CHARACTERISTIC, '0.1 – 0.5% of the final product'),
       blend('Ice Cream and Gelato Blend', 'Beverages and desserts', 'General food use, suitable for ice cream, gelato, and more',
         'BA 58 works with other stabilizers to control ice crystal growth and melt-down in frozen desserts. It supports a smooth, creamy texture and consistent body throughout distribution and storage.',
         ['Prevents large ice crystals', 'Improves creamy ice cream'],
         `Color: Cream to tan, free-flowing powder · Moisture: Max 12% · Viscosity: 2000 – 4000 cP · Gel Strength: 10 – 150 g/cm² · pH: 7.0 – 11.0 · Particle Size: Min 80%, through #100 · ${MICRO}`,
-        HOT, '0.5 – 1.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.5% of the final product'),
       blend('Jelly and Pudding Blend', 'Beverages and desserts', 'General food use, suitable for jelly desserts, puddings and more',
         'BA 45 produces elastic, resilient gels in jelly and pudding systems. It helps minimize gel syneresis, supporting attractive, stable desserts from production to serving.',
         ['Elastic jelly texture', 'Reduces gel syneresis'],
         `Color: Cream to white, free-flowing powder · Moisture: Max 12% · Viscosity: 100 – 500 cP · Gel Strength: 1000 – 1200 g/cm² · pH: 8.0 – 10.0 · Particle Size: Min 70%, through #100 · ${MICRO}`,
-        HOT, '0.5 – 1.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.5% of the final product'),
       blend('Yogurt and Cream Cheese Blend', 'Dairy', 'General food use, suitable for yoghurt, cream cheese and more',
         'BA 61 builds viscosity and body in cultured and fresh cheese products such as yogurt and cream cheese. It helps prevent whey separation, delivering a creamy, stable texture throughout shelf life.',
         ['Enhances thickness and body', 'Prevents whey separation'],
         `Color: Cream to tan, free-flowing powder · Moisture: Max 12% · Viscosity: 250 – 600 cP · Gel Strength: 50 – 150 g/cm² · pH: 9.0 – 11.0 · Particle Size: Min 90%, through #100 · ${MICRO}`,
-        HOT, '0.5 – 1.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.5% of the final product'),
       blend('Processed and Sliced Cheese Blend', 'Cheese', 'General food use, suitable for processed cheese, sliced cheese, and more',
         'BA 31 supports elastic, meltable texture in processed and sliced cheese products. It reduces brittleness and helps maintain slice integrity while delivering good melt and stretch performance.',
         ['Reduces brittleness', 'Creates elastic, meltable cheese'],
         `Color: Cream to white, free-flowing powder · Moisture: Max 12% · Viscosity: 100 – 200 cP · Salt Gel Strength: 300 – 600 g/cm² · pH: 9.0 – 11.0 · Particle Size: Min 90%, through #120 · ${MICRO}`,
-        HOT, '0.5 – 1.0% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.0% of the final product'),
       blend('Meatball and Rollade Blend', 'Meat and processed meat', 'General food use, suitable for meatballs, rollades, and more',
         'BA 27 enhances bite texture and water-holding capacity in meatballs, rollades, and similar products. It helps stabilize the protein matrix, improving cooking yield and sliceability.',
         ['Improves bite texture', 'Binds water, boosts yield'],
         `Color: Cream to tan, free-flowing powder · Moisture: Max 12% · Viscosity: 50 – 200 cP · Gel Strength: 600 – 1100 g/cm² · pH: 8.0 – 11.0 · Particle Size: Min 80%, through #120 · ${MICRO}`,
-        HOT, '0.5 – 1.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.5% of the final product'),
       blend('Fish Ball and Fish Cake Blend', 'Meat and processed meat', 'General food use, suitable for fish balls, fish cakes, and more',
         'BA 53 is formulated for processed seafood applications such as fish balls and fish cakes. It helps create a bouncy gel texture while improving water retention, supporting better bite, yield, and product stability through cooking and storage.',
         ['Bouncy gel texture', 'Improves water retention'],
         `Color: Cream to tan, free-flowing powder · Moisture: Max 12% · Viscosity: 80 – 130 cP · Gel Strength: 800 – 1100 g/cm² · pH: Max 11.0 · Particle Size: Min 80%, through #120 · ${MICRO}`,
-        HOT, '0.5 – 1.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.5% of the final product'),
       blend('Peel-Off Mask Blend', 'Personal care', 'Personal care use, suitable for peel-off masks',
         'BA 15 is designed for peel-off mask systems that require smooth film formation and stable rheology. It dissolves in hot water and thickens on cooling to deliver uniform, flexible cosmetic films.',
         ['Creates smooth peel-off films', 'Stabilizes viscosity'],
         `Color: Cream to light brown, free-flowing powder · Moisture: Max 12% · Viscosity: 200 – 600 cP · Salt Gel Strength: 300 – 600 g/cm² · pH: 8.0 – 11.0 · Particle Size: Min 80%, through #120 · ${MICRO}`,
-        HOT, '0.5 – 1.0% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.0% of the final product'),
       blend('Hard Gel Air Freshener Blend', 'Personal care', 'Personal care application, suitable for hard gel air fresheners',
         'BA 26 is formulated for hard gel air fresheners that need clear, elastic gels with low liquid separation. It dissolves in hot water and sets into stable gels that carry fragrance effectively over time.',
         ['Forms elastic gels', 'Prevents gel syneresis leakage'],
         'Color: Cream to white, free-flowing powder · Moisture: Max 12% · Viscosity: Min 5 cP · Salt Gel Strength: Min 900 g/cm² · pH: 7.0 – 10.0 · Particle Size: Min 90%, through #100 · Total Plate Count: Max 10000 cfu/g · Yeast & Mold: Max 500 cfu/g',
-        HOT, '0.5 – 1.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 1.5% of the final product'),
       blend('Toothpaste and Lotion Blend', 'Personal care', 'Personal care use, suitable for toothpaste, lotion, and more',
         'BA 37 provides controlled viscosity and emulsion stability in toothpaste, lotions, and similar personal care products. It builds clean, low-syneresis structure while supporting smooth, homogeneous textures.',
         ['Thickens and stabilizes emulsion', 'Builds clean, low-syneresis structure'],
         `Color: Cream to white, free-flowing powder · Moisture: Max 12% · Viscosity: 12 – 25 cP · Gel Strength: 65 – 85 g/cm² · pH: 9.0 – 11.0 · Particle Size: Min 85%, through #120 · ${MICRO}`,
-        HOT, '0.5 – 2.5% of the final product'),
+        CHARACTERISTIC, '0.5 – 2.5% of the final product'),
     ],
   },
 
@@ -295,13 +298,6 @@ export const processSteps = [
   ['04', 'Ship with documents', 'Certificate pack and batch COA included.'],
 ]
 
-export const stats = [
-  ['4', 'Product lines', 'Agar, carrageenan, blends, seaweed'],
-  ['GS600–1000', 'Agar gel strength', '± 50 g/cm², GS Japan method'],
-  ['25 kg', 'Standard bag', 'Paper or PP bags with PE inliner'],
-  ['FOB · CIF', 'Trade terms', 'Quoted per specification'],
-]
-
 export const applications = [
   { image: img('app-food'), alt: 'Plate of moulded fruit jellies', icon: 'food', title: 'Food and confectionery', copy: 'Jellies, desserts, vegan gummies.', page: 'agar-powder' },
   { image: img('app-bacteriological'), alt: 'Petri dishes with culture media', icon: 'lab', title: 'Bacteriological', copy: 'Plate count, selective and differential culture media.', page: 'agar-powder' },
@@ -324,10 +320,15 @@ export const principles = [
   ['doc', 'Documented, every lot', 'A full certificate pack and a batch COA travel with every shipment.'],
 ]
 
+export const aboutFeatures = [
+  ['Specifications', 'Built around your requirements', 'We begin with your intended application and work backwards to identify the right agar grade, gel strength and technical specifications. From product selection to performance parameters, each requirement guides our sourcing process.'],
+  ['Samples before commitment', 'Test before you decide', 'We arrange samples for evaluation at your laboratory, allowing you to assess the material against your own testing methods and quality benchmarks. No obligation to proceed.'],
+]
+
 export const certifications = ['FSSC 22000', 'HACCP', 'Halal', 'Kosher']
 
 export const tradeFacts = [
-  ['Packaging', 'Multi-walled paper or PP bags with PE inliner'],
+  ['Packaging', 'Multi-walled paper or PP bags with PE ‘inliner’'],
   ['Trade terms', 'FOB or CIF'],
   ['Documents', 'Certificate pack + batch COA'],
 ]

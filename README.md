@@ -10,7 +10,7 @@ npm run build    # outputs to dist/
 
 ## Structure
 
-- `src/App.vue` — hash router (`#home`, `#products`, `#about`, `#faq`, `#contact`,
+- `src/App.vue` — hash router (`#home`, `#products`, `#about`, `#contact`, `#faq` (not linked from the nav),
   `#agar-powder`, `#carrageenan`, `#carrageenan-blends`, `#semi-processed-seaweed`;
   the old grade hashes redirect to `#agar-powder`)
 - `src/pages/` — one component per page (the four product category pages share `CategoryPage.vue`)
@@ -25,4 +25,3 @@ npm run build    # outputs to dist/
 ## Placeholders carried over from the design
 
 - Contact form only shows a "Preview only" status; it needs a form endpoint wired up.
-- Email is spelled `red.venutres26@gmail.com` in the design; confirm whether that's intended.

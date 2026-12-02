@@ -2,7 +2,7 @@
 defineProps({ name: { type: String, required: true } })
 
 const paths = {
-  food: 'M4 11a8 8 0 0 1 16 0H4zM3 11h18M6 15h12l-1.5 5h-9L6 15z',
+  food: 'M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10',
   lab: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3M7.5 15h9',
   drop: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
   pill: 'M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7l-7 7zM8.5 8.5l7 7',

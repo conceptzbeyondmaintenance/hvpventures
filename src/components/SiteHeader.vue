@@ -4,7 +4,7 @@ import AppLink from './AppLink.vue'
 import BrandMark from './BrandMark.vue'
 import BrochureAction from './BrochureAction.vue'
 import Icon from './Icon.vue'
-import { pageNames, products, CONTACT } from '../data/content.js'
+import { products, CONTACT } from '../data/content.js'
 
 const props = defineProps({ page: { type: String, required: true } })
 const open = ref(false)
@@ -29,7 +29,7 @@ const isProduct = (page) => page === 'products' || products.some((p) => p.page =
     <div class="container header__inner">
       <AppLink to="home" class="wordmark">
         <BrandMark />
-        <span class="wordmark__text"><strong>HVP Ventures</strong><small>Hydrocolloids trading</small></span>
+        <span class="wordmark__text"><strong>HVP Ventures</strong><small>Hydrocolloids Trading</small></span>
       </AppLink>
       <button class="nav-toggle" type="button" :aria-expanded="open" aria-controls="main-nav" aria-label="Toggle navigation" @click="open = !open"><span /></button>
       <nav id="main-nav" :class="['nav', { open }]" aria-label="Main navigation">
@@ -40,7 +40,7 @@ const isProduct = (page) => page === 'products' || products.some((p) => p.page =
             <AppLink v-for="p in products" :key="p.page" :to="p.page">{{ p.title }}</AppLink>
           </div>
         </div>
-        <AppLink v-for="item in ['about', 'faq']" :key="item" :to="item" :class="['nav__link', { active: page === item }]">{{ pageNames[item] }}</AppLink>
+        <AppLink to="about" :class="['nav__link', { active: page === 'about' }]">About</AppLink>
         <AppLink to="contact" class="button button--small nav__cta">Request a quote</AppLink>
       </nav>
     </div>

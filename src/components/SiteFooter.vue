@@ -14,7 +14,7 @@ const year = new Date().getFullYear()
       <div>
         <AppLink to="home" class="wordmark">
           <BrandMark />
-          <span class="wordmark__text"><strong>HVP Ventures</strong><small>Hydrocolloids trading</small></span>
+          <span class="wordmark__text"><strong>HVP Ventures</strong><small>Hydrocolloids Trading</small></span>
         </AppLink>
         <p class="footer__about">India-based hydrocolloids trading company. Agar powder, carrageenan, custom blended carrageenan systems and semi-processed seaweed, sourced at origin in Asia.</p>
       </div>
@@ -29,9 +29,8 @@ const year = new Date().getFullYear()
         <h4>Company</h4>
         <ul>
           <li><AppLink to="about">About us</AppLink></li>
-          <li><AppLink to="faq">FAQ</AppLink></li>
           <li><AppLink to="contact">Contact</AppLink></li>
-          <li><BrochureAction>E-brochure 2026 (PDF)</BrochureAction></li>
+          <li><BrochureAction>E-brochure 2026</BrochureAction></li>
         </ul>
       </div>
       <div>

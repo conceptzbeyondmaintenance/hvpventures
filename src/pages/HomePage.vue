@@ -1,28 +1,21 @@
 <script setup>
 import AppLink from '../components/AppLink.vue'
-import BrochureAction from '../components/BrochureAction.vue'
 import Icon from '../components/Icon.vue'
-import SeaArt from '../components/SeaArt.vue'
 import WaveDivider from '../components/WaveDivider.vue'
 import SectionLabel from '../components/SectionLabel.vue'
 import SupplyChain from '../components/SupplyChain.vue'
 import BrochureGateway from '../components/BrochureGateway.vue'
 import QuotationBand from '../components/QuotationBand.vue'
-import { products, stats, applications, certifications, principles, processSteps, catalogNote, CONTACT } from '../data/content.js'
+import { products, certifications, principles, processSteps, catalogNote, CONTACT } from '../data/content.js'
 
-const heroFacts = [
-  ['Agar powder', 'GS600 to GS1000'],
-  ['Carrageenan', 'Refined · Semi-refined · Blends'],
-  ['Seaweed', 'Semi-processed ATC · ATS'],
-  ['Packaging', '25 kg bags'],
-  ['Trade terms', 'FOB or CIF'],
-]
+const heroBg = new URL('../assets/images/hero-bg.webp', import.meta.url).href
+const sealLabel = (cert) => cert.split(' ')[0]
 </script>
 
 <template>
   <section class="hero">
-    <SeaArt />
-    <div class="container hero__inner">
+    <div class="hero__bg" :style="{ backgroundImage: `url(${heroBg})` }" />
+    <div class="container hero__inner hero__inner--single">
       <div>
         <div class="eyebrow">Essential ingredients worldwide</div>
         <h1>Agar agar supplier and exporter, <em>sourced at origin in Asia</em></h1>
@@ -31,31 +24,9 @@ const heroFacts = [
           <AppLink to="contact" class="button button--light">Request a quotation<Icon name="arrow" /></AppLink>
           <AppLink to="products" class="button button--outline-light">View products</AppLink>
         </div>
-        <ul class="hero__chips">
-          <li><Icon name="check" />Samples to your lab</li>
-          <li><Icon name="check" />Batch COA with every lot</li>
-          <li><Icon name="check" />From Gracilaria red seaweed</li>
-        </ul>
       </div>
-      <aside class="spec-card" aria-label="Supply at a glance">
-        <div class="spec-card__title">Supply at a glance <span>E406 · E407</span></div>
-        <dl>
-          <div v-for="[k, v] in heroFacts" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
-        </dl>
-        <BrochureAction class="button button--outline-light"><Icon name="download" />Download e-brochure</BrochureAction>
-      </aside>
     </div>
     <WaveDivider />
-  </section>
-
-  <section class="stats">
-    <div class="container">
-      <div class="stats__grid">
-        <div v-for="[value, label, note] in stats" :key="label" class="stat">
-          <strong>{{ value }}</strong><span>{{ label }}</span><small>{{ note }}</small>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="section">
@@ -66,35 +37,21 @@ const heroFacts = [
         <p>{{ catalogNote }}</p>
       </div>
       <div class="grid grid--4">
-        <article v-for="product in products" :key="product.title" class="card">
+        <AppLink v-for="product in products" :key="product.title" :to="product.page" class="card">
           <div :class="['product-card__visual', 'product-card__visual--photo', product.tone]" :style="{ backgroundImage: `url(${product.image})` }"><Icon :name="product.icon" /><span>{{ product.tag }}</span></div>
           <div class="card__body">
             <h3>{{ product.title }}</h3>
             <p>{{ product.description }}</p>
-            <AppLink :to="product.page" class="card__link">{{ product.link }}<Icon name="arrow" /></AppLink>
+            <h4 class="card__sub">Grades &amp; Blends</h4>
+            <div class="chips"><span v-for="c in product.chips" :key="c" class="chip">{{ c }}</span></div>
+            <span class="card__link">{{ product.link }}<Icon name="arrow" /></span>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <SectionLabel>Applications</SectionLabel>
-        <h2>Where our agar agar is used</h2>
-      </div>
-      <div class="grid grid--4">
-        <AppLink v-for="app in applications" :key="app.title" :to="app.page" class="feature">
-          <img class="feature__img" :src="app.image" :alt="app.alt" width="800" height="600" loading="lazy" decoding="async" />
-          <h3>{{ app.title }}</h3>
-          <p>{{ app.copy }}</p>
         </AppLink>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint" style="padding: clamp(40px, 5vw, 64px) 0">
     <div class="container split">
       <div>
         <SectionLabel>Why HVP Ventures</SectionLabel>
@@ -104,10 +61,10 @@ const heroFacts = [
           <li v-for="[, title] in principles" :key="title"><Icon name="check" />{{ title }}</li>
         </ul>
       </div>
-      <div class="grid">
-        <article v-for="[icon, title, copy] in principles" :key="title" class="feature" style="display: flex; gap: 18px">
+      <div class="grid grid--1">
+        <article v-for="[icon, title, copy] in principles" :key="title" class="feature feature--inline">
           <span class="icon-badge"><Icon :name="icon" /></span>
-          <div><h3 style="margin: 2px 0 6px">{{ title }}</h3><p>{{ copy }}</p></div>
+          <div><h3>{{ title }}</h3><p>{{ copy }}</p></div>
         </article>
       </div>
     </div>
@@ -137,19 +94,19 @@ const heroFacts = [
 
   <SupplyChain />
 
-  <section class="section section--tint">
+  <section class="section section--tint" style="padding: clamp(32px, 4vw, 48px) 0">
     <div class="container">
-      <div class="section-head section-head--center">
+      <div class="section-head section-head--center" style="margin-bottom: 24px">
         <SectionLabel>Quality and documentation</SectionLabel>
         <h2>Certificates supplied with your order</h2>
       </div>
       <div class="certs">
         <div v-for="c in certifications" :key="c" class="cert">
-          <span class="cert__seal"><Icon name="shield" /></span>
+          <span class="cert__seal"><strong>{{ sealLabel(c) }}</strong></span>
           <div><strong>{{ c }}</strong><small>Certificate on request</small></div>
         </div>
       </div>
-      <p class="note" style="text-align: center">Halal and kosher status is confirmed per product by a current certificate.</p>
+      <p class="note" style="text-align: center; margin-top: 18px">Halal and kosher status is confirmed per product by a current certificate.</p>
     </div>
   </section>
 
@@ -169,7 +126,7 @@ const heroFacts = [
     </div>
   </section>
 
-  <BrochureGateway tint />
+  <BrochureGateway />
 
   <QuotationBand title="Begin with a specification." action-label="Request a quotation">
     We will place samples in your lab, with no obligation. Founder Harshvardhan Pandey · WhatsApp <AppLink :to="CONTACT.whatsappUrl">{{ CONTACT.whatsapp }}</AppLink> · <AppLink :to="`mailto:${CONTACT.email}`">{{ CONTACT.email }}</AppLink>

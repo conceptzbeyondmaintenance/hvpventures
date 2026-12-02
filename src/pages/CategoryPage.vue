@@ -17,7 +17,7 @@ const data = computed(() => categories[props.id])
   <PageHero :lead="data.lead" label="Product catalogue">
     <template #crumbs>
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <AppLink to="home">Home</AppLink><span>/</span><AppLink to="products">Products</AppLink><span>/</span><span>{{ data.name }}</span>
+        <AppLink to="home">Home</AppLink><span>/</span><AppLink to="products">Products</AppLink><span>/</span><span>{{ data.crumb || data.name }}</span>
       </nav>
     </template>
     {{ data.title }}
@@ -49,6 +49,7 @@ const data = computed(() => categories[props.id])
       <div v-if="data.highlight" class="detail__block">
         <article class="entry entry--photo">
           <img class="entry__img" :src="data.highlight.image.src" :alt="data.highlight.image.alt" width="560" height="420" loading="lazy" decoding="async" />
+          <span v-if="data.highlight.tag" class="entry__tag">{{ data.highlight.tag }}</span>
           <h3>{{ data.highlight.title }}</h3>
           <p>{{ data.highlight.copy }}</p>
           <div class="chips"><span v-for="a in data.highlight.advantages" :key="a" class="chip">{{ a }}</span></div>
@@ -61,18 +62,19 @@ const data = computed(() => categories[props.id])
       <div v-if="data.items" class="detail__block entries">
         <article v-for="item in data.items" :key="item.name" :class="['entry', { 'entry--photo': item.image }]">
           <img v-if="item.image" class="entry__img" :src="item.image.src" :alt="item.image.alt" width="560" height="420" loading="lazy" decoding="async" />
-          <span class="entry__tag">{{ item.subtitle }}</span>
-          <h3>{{ item.name }}</h3>
+          <span class="entry__tag">{{ item.name }}</span>
+          <h3>{{ item.subtitle }}</h3>
           <p v-if="item.application" class="entry__application"><strong>Application:</strong> {{ item.application }}</p>
           <p>{{ item.copy }}</p>
           <div v-if="item.advantages" class="chips"><span v-for="a in item.advantages" :key="a" class="chip">{{ a }}</span></div>
           <dl v-if="item.spec" class="spec-grid">
+            <div v-if="item.characteristic"><dt>Characteristic</dt><dd>{{ item.characteristic }}</dd></div>
             <div v-for="[k, v] in item.spec" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
           </dl>
           <dl v-else-if="item.hs" class="spec-grid">
+            <div v-if="item.application"><dt>Application</dt><dd>{{ item.application }}</dd></div>
             <div><dt>HS code</dt><dd>{{ item.hs }}</dd></div>
           </dl>
-          <p v-if="item.characteristic" class="note"><strong>Characteristic:</strong> {{ item.characteristic }}</p>
         </article>
       </div>
     </div>
@@ -94,27 +96,27 @@ const data = computed(() => categories[props.id])
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint">
     <div class="container">
       <div class="trade-strip">
         <div>
           <h3>Trade details</h3>
           <p class="note">{{ catalogNote }}</p>
-          <dl class="spec-grid">
-            <div v-for="[k, v] in tradeFacts" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
+          <dl>
+            <div v-for="[k, v] in tradeFacts" :key="k"><dt>{{ k }}</dt><dd :class="{ 'one-line': k === 'Packaging' }">{{ v }}</dd></div>
           </dl>
         </div>
         <div class="trade-strip__actions">
           <AppLink to="contact" class="button">Request a quotation<Icon name="arrow" /></AppLink>
-          <BrochureAction class="button button--ghost"><Icon name="download" />Download brochure</BrochureAction>
+          <BrochureAction class="button button--ghost">Download brochure</BrochureAction>
         </div>
       </div>
     </div>
   </section>
 
-  <BrochureGateway tint />
+  <BrochureGateway />
 
   <QuotationBand title="Begin with a specification." action-label="Request a quotation">
-    We will place samples in your lab, with no obligation. WhatsApp <AppLink :to="CONTACT.whatsappUrl">{{ CONTACT.whatsapp }}</AppLink>.
+    We will place samples in your lab, with no obligation.<template v-if="id === 'carrageenan'"> WhatsApp <AppLink :to="CONTACT.whatsappUrl">{{ CONTACT.whatsapp }}</AppLink>.</template>
   </QuotationBand>
 </template>

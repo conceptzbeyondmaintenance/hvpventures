@@ -18,7 +18,7 @@ import { faqs } from '../data/content.js'
       </div>
     </div>
   </section>
-  <BrochureGateway tint />
+  <BrochureGateway />
   <QuotationBand title="Still have a question?" action-label="Contact our trade desk">
     Send your requirement to our trade desk for a quotation.
   </QuotationBand>

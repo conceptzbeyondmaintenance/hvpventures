@@ -17,16 +17,16 @@ import { products, catalogNote } from '../data/content.js'
       <article v-for="product in products" :key="product.title" class="product-row">
         <div :class="['product-card__visual', 'product-card__visual--photo', product.tone]" :style="{ backgroundImage: `url(${product.image})` }"><Icon :name="product.icon" /><span>{{ product.tag }}</span></div>
         <div class="product-row__body">
-          <h2>{{ product.title }}</h2>
+          <h3>{{ product.title }}</h3>
           <p>{{ product.description }}</p>
           <div class="chips"><span v-for="c in product.chips" :key="c" class="chip">{{ c }}</span></div>
-          <AppLink :to="product.page" class="button button--ghost button--small">{{ product.link }}<Icon name="arrow" /></AppLink>
+          <AppLink :to="product.page" class="button button--ghost button--small">{{ product.link }}</AppLink>
         </div>
       </article>
     </div>
   </section>
 
-  <BrochureGateway tint />
+  <BrochureGateway />
 
   <QuotationBand title="Begin with a specification." action-label="Request a quotation">
     We will place samples in your lab, with no obligation.

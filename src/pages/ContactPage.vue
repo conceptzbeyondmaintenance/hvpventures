@@ -13,24 +13,23 @@ const submit = () => { sent.value = true }
 
 <template>
   <PageHero label="Contact" lead="Use the form below to request a quotation or a sample. Include your specification, quantity and destination port.">
-    Agar Agar Supplier in India: Request a Quotation or Sample
+    Hydrocolloids Supplier: Request a Quotation or Sample
   </PageHero>
 
   <section class="section">
     <div class="container contact">
       <div>
         <SectionLabel>Trade desk</SectionLabel>
-        <h2 style="margin-bottom: 22px">Direct contact</h2>
         <div class="contact-cards">
-          <article class="contact-card"><span class="icon-badge"><Icon name="user" /></span><div><span>FOUNDER</span><strong>Harshvardhan</strong></div></article>
-          <article class="contact-card"><span class="icon-badge"><Icon name="phone" /></span><div><span>WHATSAPP</span><AppLink :to="CONTACT.whatsappUrl" target="_blank">{{ CONTACT.whatsapp }}</AppLink></div></article>
-          <article class="contact-card"><span class="icon-badge"><Icon name="mail" /></span><div><span>EMAIL</span><AppLink :to="`mailto:${CONTACT.email}`">{{ CONTACT.email }}</AppLink></div></article>
-          <article class="contact-card"><span class="icon-badge"><Icon name="pin" /></span><div><span>OFFICE</span><p>{{ CONTACT.address }}</p></div></article>
+          <article class="contact-card"><div><span class="lbl">FOUNDER</span><strong>Harshvardhan</strong></div></article>
+          <article class="contact-card"><div><span class="lbl">WHATSAPP</span><AppLink :to="CONTACT.whatsappUrl" target="_blank">{{ CONTACT.whatsapp }}</AppLink></div></article>
+          <article class="contact-card"><div><span class="lbl">EMAIL</span><AppLink :to="`mailto:${CONTACT.email}`">{{ CONTACT.email }}</AppLink></div></article>
+          <article class="contact-card"><div><span class="lbl">OFFICE</span><p>{{ CONTACT.address }}</p></div></article>
         </div>
       </div>
       <div class="form-card">
         <SectionLabel>Your brief</SectionLabel>
-        <h2>Request an agar agar quotation or sample</h2>
+        <h2>Request a quotation or sample</h2>
         <p>Include your grade, specification, quantity and destination country.</p>
         <form @submit.prevent="submit">
           <div class="form-grid">
@@ -40,8 +39,8 @@ const submit = () => { sent.value = true }
             <label><span>Destination country</span><input required autocomplete="country-name" /></label>
             <fieldset class="radio-group">
               <legend>Request type</legend>
-              <label><input type="radio" name="request-type" value="Quotation" checked />Quotation</label>
-              <label><input type="radio" name="request-type" value="Sample" />Sample</label>
+              <label><input type="radio" name="request-type" value="Quotation" checked /><span>Quotation</span></label>
+              <label><input type="radio" name="request-type" value="Sample" /><span>Sample</span></label>
             </fieldset>
             <label><span>Product</span><select><option v-for="p in products" :key="p.page">{{ p.title }}</option></select></label>
           </div>
